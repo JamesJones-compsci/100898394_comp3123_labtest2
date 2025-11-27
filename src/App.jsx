@@ -1,29 +1,76 @@
-import React, { useState } from "react";
+// src/App.jsx
+import React, { useState, useEffect } from "react";
 import "./styles/App.css";
 
 import SearchBar from "./components/SearchBar";
 import WeatherCard from "./components/WeatherCard";
 
+const API_BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
+
 function App() {
   // ----------------- STATE -----------------
-  // city: what the user wants to search for
   const [city, setCity] = useState("Toronto"); // default city
-
-  // weatherData: object returned from the API (will fill later)
   const [weatherData, setWeatherData] = useState(null);
-
-  // loading + error: for UI feedback
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // ----------------- HANDLERS -----------------
-  // This will eventually trigger the API call.
-  const handleSearch = (newCity) => {
-    setCity(newCity);
-    console.log("Search requested for:", newCity);
-    // later: call fetchWeather(newCity)
+  // read API key from environment
+  const apiKey = process.env.REACT_APP_WEATHER_API_KEY;
+
+  // ----------------- EFFECTS -----------------
+  // Fetch weather data when the app first loads (for the default city)
+  useEffect(() => {
+    // only try to fetch if we actually have an API key
+    if (!apiKey) {
+      setError(
+        "Missing API key. Please set REACT_APP_WEATHER_API_KEY in your .env file."
+      );
+      return;
+    }
+
+    fetchWeather(city);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // empty dependency array: run once on mount
+
+  // ----------------- HELPERS -----------------
+  const fetchWeather = async (cityName) => {
+    try {
+      setLoading(true);
+      setError("");
+      setWeatherData(null);
+
+      const url = `${API_BASE_URL}?q=${encodeURIComponent(
+        cityName
+      )}&appid=${apiKey}&units=metric`;
+
+      const response = await fetch(url);
+
+      if (!response.ok) {
+        if (response.status === 404) {
+          throw new Error(`City "${cityName}" not found.`);
+        } else {
+          throw new Error("Failed to fetch weather data. Try again later.");
+        }
+      }
+
+      const data = await response.json();
+      setWeatherData(data);
+      setCity(cityName); // update the city state to the successful search
+    } catch (err) {
+      console.error(err);
+      setError(err.message || "Something went wrong while fetching weather.");
+    } finally {
+      setLoading(false);
+    }
   };
 
+  // ----------------- HANDLERS -----------------
+  const handleSearch = (newCity) => {
+    // trigger a new fetch for whatever the user typed
+    fetchWeather(newCity);
+  };
+
+  // ----------------- RENDER -----------------
   return (
     <div className="app-root">
       <header className="app-header">
@@ -34,10 +81,8 @@ function App() {
       </header>
 
       <main className="app-main">
-        {/* SearchBar receives current city and a callback as props */}
         <SearchBar city={city} onSearch={handleSearch} />
 
-        {/* Show messages / loading / error / data */}
         <section className="app-content">
           {loading && <p className="status-message">Loading weather...</p>}
 
@@ -45,12 +90,10 @@ function App() {
             <p className="status-message error-message">{error}</p>
           )}
 
-          {/* WeatherCard will display weatherData when we have it */}
           {weatherData && !loading && !error && (
             <WeatherCard data={weatherData} />
           )}
 
-          {/* For now, show a placeholder when no data yet */}
           {!weatherData && !loading && !error && (
             <p className="status-message">
               No weather loaded yet. Try searching for a city!
