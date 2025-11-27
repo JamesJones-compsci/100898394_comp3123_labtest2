@@ -1,31 +1,25 @@
 import React, { useState } from "react";
+import "../styles/SearchBar.css";
 
 function SearchBar({ city, onSearch }) {
-  // local state just for the input field
   const [inputValue, setInputValue] = useState(city);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
-    const trimmed = inputValue.trim();
-    if (!trimmed) return;
-
-    // Call the parent callback (App)
-    onSearch(trimmed);
+    if (inputValue.trim() !== "") {
+      onSearch(inputValue.trim());
+    }
   };
 
   return (
     <form className="search-bar" onSubmit={handleSubmit}>
       <input
         type="text"
-        className="search-input"
-        placeholder="Search by city name..."
         value={inputValue}
+        placeholder="Enter a city..."
         onChange={(e) => setInputValue(e.target.value)}
       />
-      <button className="search-button" type="submit">
-        Search
-      </button>
+      <button type="submit">Search</button>
     </form>
   );
 }

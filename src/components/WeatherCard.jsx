@@ -1,4 +1,5 @@
 import React from "react";
+import "../styles/WeatherCard.css";
 
 function WeatherCard({ data }) {
   if (!data) return null;

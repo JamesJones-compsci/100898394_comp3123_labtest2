@@ -91,3 +91,63 @@
   opacity: 0.8;
   text-align: center;
 }
+
+/* ---------- GLOBAL THEME ---------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(to bottom right, #4e7ac7, #1b2735);
+  color: #fff;
+  min-height: 100vh;
+}
+
+/* Center content */
+.app-root {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ---------- HEADER ---------- */
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.app-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 5px;
+}
+
+.app-subtitle {
+  opacity: 0.9;
+  font-size: 1rem;
+}
+
+/* ---------- MAIN AREA ---------- */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Status messages */
+.status-message {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px 14px;
+  border-radius: 8px;
+}
+
+.error-message {
+  background: rgba(255, 100, 100, 0.3);
+}
+
+/* ---------- FOOTER ---------- */
+.app-footer {
+  margin-top: 40px;
+  text-align: center;
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
