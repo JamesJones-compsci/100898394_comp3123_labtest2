@@ -1,70 +1,173 @@
-# Getting Started with Create React App
+(COMP3123 – Lab Test 2: Weather App)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Author: James Jones (100898394)
 
-## Available Scripts
+# COMP3123 – Lab Test 2  
+## React Weather App (OpenWeatherMap API)
 
-In the project directory, you can run:
+This project is a **React-based Weather Application** built for **COMP3123 – Full Stack Development**.  
+It allows users to search for any city and retrieve **real-time weather data** using the OpenWeatherMap API.
 
-### `npm start`
+The goal of the lab is to demonstrate the following:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React component structure  
+- Fetching external API data  
+- Handling loading & error states  
+- Clean UI/UX with reusable components  
+- Environment variable management  
+- Git branching workflow  
+- Deployment to a cloud hosting platform  
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Live Demo
+The deployed version of this project is available at the link below:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+    - https://100898394-comp3123-labtest2.vercel.app
 
-### `npm run build`
+## Features 
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Search for any city
+- Displays:
+  - Temperature (°C)
+  - Feels like temperature
+  - Weather description
+  - Weather icon
+  - Humidity
+  - Wind speed
+- Loading indicators & error messages
+- Responsive + visually polished UI
+- Organized component folder structure
+- API key stored securely in `.env`
+- Deployed version available online (Vercel or Render)
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+##  Project Structure
 
-### `npm run eject`
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+/src
+/components
+SearchBar.jsx
+WeatherCard.jsx
+/styles
+App.css
+SearchBar.css
+WeatherCard.css
+App.jsx
+index.jsx
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+This folder structure follows a **clean separation** of components and styles.
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+##  Technologies Used
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- **React 18**
+- **Vite** (fast dev server)
+- **OpenWeatherMap API**
+- **CSS Modules / custom styling**
+- **Git & GitHub**
+- **Deployment:** Vercel or Render
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+##  Setup Instructions
 
-### Analyzing the Bundle Size
+### 1. Clone the Repository
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+```bash
+git clone https://github.com/YOUR_USERNAME/100898394_comp3123_labtest2.git
+cd 100898394_comp3123_labtest2
 
-### Making a Progressive Web App
+2. Install Dependencies
+npm install
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+3. Add Your API Key
 
-### Advanced Configuration
+Create the file:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+.env
 
-### Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+Inside add:
 
-### `npm run build` fails to minify
+VITE_OPENWEATHER_KEY=YOUR_KEY_HERE
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+4. Run the Development Server
+npm run dev
+
+
+The project runs at: http://localhost:3000/
+
+API Usage Example
+Weather Request Format
+https://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={API_KEY}&units=metric
+
+Example (Toronto)
+https://api.openweathermap.org/data/2.5/weather?q=Toronto&appid=YOUR_KEY&units=metric
+
+📸 Screenshots (Required for Lab Submission)
+
+1. App UI Screenshot
+
+2. Postman — Successful Request
+
+3. Postman — Error Example (Invalid City)
+
+4. Deployed Website Screenshot
+
+
+
+Git Branching Workflow
+
+This project uses a clear branching strategy:
+
+main → final production code
+
+part-1-project-setup → Vite + folder structure
+
+part-2-app-skeleton → App.jsx + components
+
+part-3-ui-polish → UI/UX and styling updates
+
+deployment → deployment fixes & config
+
+Example commands used:
+
+git checkout -b part-2-app-skeleton
+git commit -m "Add App.jsx skeleton with API placeholder"
+git push -u origin part-2-app-skeleton
+
+
+This demonstrates proper version control usage for the lab.
+
+Deployment (Vercel or Render)
+
+The project is deployed at: https://YOUR_DEPLOYED_URL_HERE
+
+Deployment steps used:
+
+Vercel
+
+Go to https://vercel.com
+
+Import GitHub repository
+
+Add environment variable:
+
+VITE_OPENWEATHER_KEY=YOUR_KEY
+
+Deploy
+
+Render
+
+Create a "Static Site"
+
+Connect GitHub
+
+Build command: npm install && npm run build
+
+Publish directory: dist/
