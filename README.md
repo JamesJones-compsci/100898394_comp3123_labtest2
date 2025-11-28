@@ -109,15 +109,36 @@ https://api.openweathermap.org/data/2.5/weather?q={CITY}&appid={API_KEY}&units=m
 Example (Toronto)
 https://api.openweathermap.org/data/2.5/weather?q=Toronto&appid=YOUR_KEY&units=metric
 
-📸 Screenshots (Required for Lab Submission)
+### Screenshots
 
-1. App UI Screenshot
+**Weather App Home Pages**
 
-2. Postman — Successful Request
+![Weather App 1](assets/weather_app1.PNG)
+![Weather App 2](assets/weather_app2.PNG)
+![Weather App 3](assets/weather_app3.PNG)
 
-3. Postman — Error Example (Invalid City)
+**Postman Tests / API Verification**
 
-4. Deployed Website Screenshot
+![Postman Proof 1](assets/get_proof1.PNG)
+![Postman Proof 2](assets/get_proof2.PNG)
+![Postman Proof 3](assets/get_proof3.PNG)
+
+**Vercel Deployment Dashboard**
+
+![Vercel Dashboard 1](assets/vercel_dashboard_proof.PNG)
+![Vercel Dashboard 2](assets/vercel_dashboard_proof2.PNG)
+![Vercel Dashboard 3](assets/vercel_dashboard_proof3.PNG)
+![Vercel Dashboard 4](assets/vercel_dashboard_proof4.PNG)
+
+**Vercel Deployment Screenshots**
+
+![Vercel Deploy Proof 1](assets/vercel_deploy_proof.PNG)
+![Vercel Deploy Proof 2](assets/vercel_deploy_proof2.PNG)
+
+**Git / Commit Proofs**
+
+![Git Proof](assets/git_proof.PNG)
+![Git Deploy Proof](assets/git_deploy_proof.PNG)
 
 
 
